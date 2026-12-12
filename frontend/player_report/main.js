@@ -1,5 +1,6 @@
 import { createApp } from "vue";
-import PlayerReport from "./player_report/PlayerReport.vue";
+import "../tailwind.css";
+import PlayerReport from "./PlayerReport.vue";
 
 frappe.provide("cricket_league.player_report");
 

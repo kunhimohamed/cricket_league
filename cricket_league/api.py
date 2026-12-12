@@ -1,10 +1,32 @@
 import frappe
+from frappe import _
+from frappe.utils import cint, format_date, getdate
 
 
 @frappe.whitelist()
-def get_player_report(college=None):
-	filters = {"college": college} if college else {}
-	return frappe.get_list(
+def get_player_report(validity_date, college=None, start=0, page_length=0):
+	filters = _get_filters(college)
+	total = frappe.get_list("Player", filters=filters, fields=["count(name) as total"])[0].total
+	return {
+		"data": _get_players(validity_date, filters, cint(start), cint(page_length)),
+		"total": total,
+	}
+
+
+def _get_filters(college=None):
+	# Disabled players are left out of the report and the Excel export
+	filters = {"disabled": 0}
+	if college:
+		filters["college"] = college
+	return filters
+
+
+def _get_players(validity_date, filters, start=0, page_length=0):
+	if not validity_date:
+		frappe.throw(_("Validity Date is mandatory"))
+
+	validity_date = getdate(validity_date)
+	players = frappe.get_list(
 		"Player",
 		filters=filters,
 		fields=[
@@ -17,6 +39,62 @@ def get_player_report(college=None):
 			"jersey_number",
 			"jersey_size",
 		],
-		order_by="college asc, jersey_number asc",
-		limit_page_length=0,
+		# name breaks ties so pages don't overlap when jersey numbers repeat
+		order_by="college asc, jersey_number asc, name asc",
+		limit_start=start,
+		limit_page_length=page_length,
 	)
+
+	college_codes = dict(frappe.get_all("College", fields=["name", "college_code"], as_list=True))
+	for p in players:
+		p.college_code = college_codes.get(p.college)
+		if not p.eid_expiry_date:
+			p.eid_status = "Missing"
+		elif p.eid_expiry_date < validity_date:
+			p.eid_status = "Expired"
+		else:
+			p.eid_status = "Valid"
+
+	return players
+
+
+@frappe.whitelist()
+def download_player_report(validity_date, college=None):
+	from frappe.utils.xlsxutils import make_xlsx
+
+	# Excel always exports every matching player, not just the loaded pages
+	players = _get_players(validity_date, _get_filters(college))
+	rows = [
+		[
+			_("#"),
+			_("Player Name"),
+			_("College Code"),
+			_("College"),
+			_("Pass Year"),
+			_("EID"),
+			_("EID Expiry"),
+			_("EID Status"),
+			_("Jersey No."),
+			_("Jersey Size"),
+		]
+	]
+	for i, p in enumerate(players, 1):
+		rows.append(
+			[
+				i,
+				p.player_name,
+				p.college_code,
+				p.college,
+				p.college_pass_year,
+				p.eid,
+				format_date(p.eid_expiry_date) if p.eid_expiry_date else None,
+				_(p.eid_status),
+				p.jersey_number,
+				p.jersey_size,
+			]
+		)
+
+	xlsx = make_xlsx(rows, "Player Report")
+	frappe.response.filename = f"Player Report {validity_date}.xlsx"
+	frappe.response.filecontent = xlsx.getvalue()
+	frappe.response.type = "binary"

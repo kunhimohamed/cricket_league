@@ -5,7 +5,17 @@ frappe.pages["player-report"].on_page_load = function (wrapper) {
 		single_column: true,
 	});
 
-	frappe.require("player_report.bundle.js").then(() => {
+	frappe.breadcrumbs.add({
+		type: "Custom",
+		label: __("College League"),
+		route: "/app/college-league",
+	});
+
+	// Prebuilt by Vite (frontend/vite.config.js) since desk's esbuild can't compile frappe-ui
+	frappe.require([
+		"/assets/cricket_league/frontend/player_report.css",
+		"/assets/cricket_league/frontend/player_report.js",
+	]).then(() => {
 		cricket_league.player_report.mount(page.main[0]);
 	});
 };

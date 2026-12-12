@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* frappe-ui's base sets its own InterVar font, which desk doesn't load; keep desk's font */
+.cl-tw {
+	font-family: inherit;
+}

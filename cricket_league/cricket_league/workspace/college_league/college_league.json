@@ -1,0 +1,52 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"U0h3yW-wdu\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">College League</span>\",\"col\":12}},{\"id\":\"TzIZIOmzBy\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players Details\",\"col\":3}},{\"id\":\"zpJ324R0Ou\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players\",\"col\":3}}]",
+ "creation": "2026-12-12 21:04:52.160849",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "collapse",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "College League",
+ "links": [],
+ "modified": "2026-12-12 22:48:17.220855",
+ "modified_by": "Administrator",
+ "module": "Cricket League",
+ "name": "College League",
+ "number_cards": [],
+ "owner": "kunhimohamed6@gmail.com",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "College League Manager"
+  }
+ ],
+ "sequence_id": 28.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Players Details",
+   "link_to": "player-report",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Players",
+   "link_to": "Player",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "College League"
+}

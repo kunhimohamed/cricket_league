@@ -1,0 +1,10 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+tags
+node_modules
+__pycache__
+cricket_league/public/dist
+cricket_league/public/node_modules
+cricket_league/public/frontend

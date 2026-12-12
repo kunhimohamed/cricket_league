@@ -26,7 +26,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/cricket_league/css/cricket_league.css"
-# app_include_js = "/assets/cricket_league/js/cricket_league.js"
+app_include_js = "cricket_league.bundle.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/cricket_league/css/cricket_league.css"
@@ -264,3 +264,13 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Fixtures
+# --------
+# Role + Module Profile for league staff: assign both to a user so desk shows only
+# the College League workspace
+
+fixtures = [
+	{"dt": "Role", "filters": [["name", "=", "College League Manager"]]},
+	{"dt": "Module Profile", "filters": [["name", "=", "College League"]]},
+]
