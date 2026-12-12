@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "player_name",
+  "college",
+  "college_pass_year",
+  "column_break_1",
+  "eid",
+  "eid_expiry_date",
+  "jersey_section",
+  "jersey_number",
+  "column_break_2",
+  "jersey_size"
+ ],
+ "fields": [
+  {
+   "fieldname": "player_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Player Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "college",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "College",
+   "options": "College",
+   "reqd": 1
+  },
+  {
+   "fieldname": "college_pass_year",
+   "fieldtype": "Int",
+   "label": "College Pass Year"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eid",
+   "fieldtype": "Data",
+   "label": "EID",
+   "unique": 1
+  },
+  {
+   "fieldname": "eid_expiry_date",
+   "fieldtype": "Date",
+   "label": "EID Expiry Date"
+  },
+  {
+   "fieldname": "jersey_section",
+   "fieldtype": "Section Break",
+   "label": "Jersey"
+  },
+  {
+   "fieldname": "jersey_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Jersey Number"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "jersey_size",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Jersey Size",
+   "options": "\nXS\nS\nM\nL\nXL\nXXL\nXXXL"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cricket League",
+ "name": "Player",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "player_name,college",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "player_name"
+}
