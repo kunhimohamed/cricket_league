@@ -4,8 +4,8 @@ from frappe.utils import cint, format_date, getdate
 
 
 @frappe.whitelist()
-def get_player_report(validity_date, college=None, start=0, page_length=0):
-	filters = _get_filters(college)
+def get_player_report(validity_date, college=None, player=None, eid_status=None, start=0, page_length=0):
+	filters = _get_filters(validity_date, college, player, eid_status)
 	total = frappe.get_list("Player", filters=filters, fields=["count(name) as total"])[0].total
 	return {
 		"data": _get_players(validity_date, filters, cint(start), cint(page_length)),
@@ -13,18 +13,34 @@ def get_player_report(validity_date, college=None, start=0, page_length=0):
 	}
 
 
-def _get_filters(college=None):
+def _get_filters(validity_date, college=None, player=None, eid_status=None):
+	if not validity_date:
+		frappe.throw(_("Validity Date is mandatory"))
+
 	# Disabled players are left out of the report and the Excel export
-	filters = {"disabled": 0}
+	filters = [["disabled", "=", 0]]
 	if college:
-		filters["college"] = college
+		filters.append(["college", "=", college])
+	if player:
+		filters.append(["name", "=", player])
+
+	# Same rules as eid_status in _get_players, applied in SQL so paging and totals match
+	validity_date = getdate(validity_date)
+	if eid_status == "Valid":
+		filters.append(["eid_expiry_date", ">=", validity_date])
+	elif eid_status == "Expired":
+		# Frappe compares an empty date as 0001-01-01, so exclude empty ones explicitly
+		filters.append(["eid_expiry_date", "is", "set"])
+		filters.append(["eid_expiry_date", "<", validity_date])
+	elif eid_status == "Not Valid":
+		# Expired or Missing: the empty-as-0001-01-01 comparison includes empty dates here
+		filters.append(["eid_expiry_date", "<", validity_date])
+	elif eid_status == "Missing":
+		filters.append(["eid_expiry_date", "is", "not set"])
 	return filters
 
 
 def _get_players(validity_date, filters, start=0, page_length=0):
-	if not validity_date:
-		frappe.throw(_("Validity Date is mandatory"))
-
 	validity_date = getdate(validity_date)
 	players = frappe.get_list(
 		"Player",
@@ -59,11 +75,11 @@ def _get_players(validity_date, filters, start=0, page_length=0):
 
 
 @frappe.whitelist()
-def download_player_report(validity_date, college=None):
+def download_player_report(validity_date, college=None, player=None, eid_status=None):
 	from frappe.utils.xlsxutils import make_xlsx
 
 	# Excel always exports every matching player, not just the loaded pages
-	players = _get_players(validity_date, _get_filters(college))
+	players = _get_players(validity_date, _get_filters(validity_date, college, player, eid_status))
 	rows = [
 		[
 			_("#"),

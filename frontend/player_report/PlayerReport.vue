@@ -3,6 +3,8 @@
 		<!-- Desk controls stay outside .cl-tw so frappe-ui's scoped reset doesn't restyle them -->
 		<div class="report-filters">
 			<div ref="collegeField" class="report-filter"></div>
+			<div ref="playerField" class="report-filter"></div>
+			<div ref="eidStatusField" class="report-filter"></div>
 			<div ref="validityDateField" class="report-filter"></div>
 			<div class="cl-tw report-actions">
 				<span class="text-sm text-ink-gray-5">{{ __("{0} of {1}", [players.length, total]) }}</span>
@@ -89,8 +91,12 @@ import { Badge, Button } from "frappe-ui";
 import excelIcon from "lucide-static/icons/file-spreadsheet.svg?raw";
 
 const collegeField = ref(null);
+const playerField = ref(null);
+const eidStatusField = ref(null);
 const validityDateField = ref(null);
 const college = ref("");
+const player = ref("");
+const eidStatus = ref("");
 const validityDate = ref(frappe.datetime.get_today());
 const players = ref([]);
 const total = ref(0);
@@ -115,7 +121,12 @@ const columns = [
 ];
 
 function filterArgs() {
-	return { college: college.value || null, validity_date: validityDate.value };
+	return {
+		college: college.value || null,
+		player: player.value || null,
+		eid_status: eidStatus.value || null,
+		validity_date: validityDate.value,
+	};
 }
 
 async function fetchPage(start) {
@@ -176,6 +187,58 @@ onMounted(() => {
 				const value = collegeControl.get_value() || "";
 				if (value !== college.value) {
 					college.value = value;
+					// A picked player may not belong to the new college
+					if (player.value) {
+						player.value = "";
+						playerControl.set_value("");
+					}
+					load();
+				}
+			},
+		},
+		render_input: true,
+	});
+
+	const playerControl = frappe.ui.form.make_control({
+		parent: playerField.value,
+		df: {
+			fieldtype: "Link",
+			options: "Player",
+			fieldname: "player",
+			placeholder: __("Filter by Player"),
+			get_query() {
+				const filters = { disabled: 0 };
+				if (college.value) filters.college = college.value;
+				return { filters };
+			},
+			change() {
+				const value = playerControl.get_value() || "";
+				if (value !== player.value) {
+					player.value = value;
+					load();
+				}
+			},
+		},
+		render_input: true,
+	});
+
+	const eidStatusControl = frappe.ui.form.make_control({
+		parent: eidStatusField.value,
+		df: {
+			fieldtype: "Select",
+			fieldname: "eid_status",
+			placeholder: __("EID Status"),
+			options: [
+				{ label: __("All EID Status"), value: "" },
+				{ label: __("Valid"), value: "Valid" },
+				{ label: __("Expired"), value: "Expired" },
+				{ label: __("Missing"), value: "Missing" },
+				{ label: __("Not Valid (Expired or Missing)"), value: "Not Valid" },
+			],
+			change() {
+				const value = eidStatusControl.get_value() || "";
+				if (value !== eidStatus.value) {
+					eidStatus.value = value;
 					load();
 				}
 			},
