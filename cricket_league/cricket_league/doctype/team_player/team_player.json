@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "player",
+  "jersey_number",
+  "player_role",
+  "player_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "player",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Player",
+   "options": "Player",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "player.player_name",
+   "fieldname": "player_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Player Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jersey_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Jersey Number"
+  },
+  {
+   "fieldname": "player_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Player Role",
+   "options": "\nBatsman\nBowler\nAll-Rounder\nWicket Keeper"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cricket League",
+ "name": "Team Player",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

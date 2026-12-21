@@ -1,12 +1,13 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "hash",
+ "autoname": "PLYR-.#####",
  "creation": "2026-12-12 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "player_name",
+  "phone",
   "college",
   "college_pass_year",
   "column_break_1",
@@ -25,6 +26,12 @@
    "in_list_view": 1,
    "label": "Player Name",
    "reqd": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
   },
   {
    "fieldname": "college",
@@ -89,11 +96,11 @@
  "hide_toolbar": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-12 22:51:19.275616",
+ "modified": "2026-12-21 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cricket League",
  "name": "Player",
- "naming_rule": "Random",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
