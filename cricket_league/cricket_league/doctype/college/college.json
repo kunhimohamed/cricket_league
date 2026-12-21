@@ -34,8 +34,13 @@
   }
  ],
  "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2026-12-13 10:00:00.000000",
+ "links": [
+  {
+   "link_doctype": "Tournament Team",
+   "link_fieldname": "college"
+  }
+ ],
+ "modified": "2026-12-21 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cricket League",
  "name": "College",

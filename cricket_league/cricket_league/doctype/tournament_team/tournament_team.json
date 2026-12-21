@@ -8,7 +8,8 @@
  "field_order": [
   "tournament",
   "column_break_1",
-  "team",
+  "college",
+  "college_code",
   "players_section",
   "players"
  ],
@@ -27,13 +28,21 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "team",
+   "fieldname": "college",
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Team",
-   "options": "Team",
+   "label": "College",
+   "options": "College",
    "reqd": 1
+  },
+  {
+   "fetch_from": "college.college_code",
+   "fieldname": "college_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "College Code",
+   "read_only": 1
   },
   {
    "fieldname": "players_section",
@@ -49,7 +58,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-21 12:00:00.000000",
+ "modified": "2026-12-21 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cricket League",
  "name": "Tournament Team",
@@ -80,7 +89,7 @@
    "write": 1
   }
  ],
- "search_fields": "tournament,team",
+ "search_fields": "tournament,college",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
