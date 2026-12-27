@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build --config frontend/vite.config.js"
+    "build": "PAGE=player_report vite build --config frontend/vite.config.js && PAGE=tournament_team_status vite build --config frontend/vite.config.js"
   },
   "dependencies": {
     "frappe-ui": "1.3.0",

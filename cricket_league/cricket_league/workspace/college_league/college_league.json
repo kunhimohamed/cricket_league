@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"U0h3yW-wdu\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">College League</span>\",\"col\":12}},{\"id\":\"TzIZIOmzBy\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players Details\",\"col\":3}},{\"id\":\"zpJ324R0Ou\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players\",\"col\":3}}]",
+ "content": "[{\"id\":\"U0h3yW-wdu\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">College League</span>\",\"col\":12}},{\"id\":\"lX7kLlssKo\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"League\",\"col\":3}},{\"id\":\"TP9mL8zkSb\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tournament\",\"col\":3}},{\"id\":\"6n9eZZc0X6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tournament Team\",\"col\":3}},{\"id\":\"zpJ324R0Ou\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players\",\"col\":3}},{\"id\":\"TtStatus01\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tournament Team Status\",\"col\":3}},{\"id\":\"TzIZIOmzBy\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Players Details\",\"col\":3}}]",
  "creation": "2026-12-12 21:04:52.160849",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,7 +13,7 @@
  "is_hidden": 0,
  "label": "College League",
  "links": [],
- "modified": "2026-12-12 22:48:17.220855",
+ "modified": "2026-12-27 19:03:38.251730",
  "modified_by": "Administrator",
  "module": "Cricket League",
  "name": "College League",
@@ -42,10 +42,41 @@
   {
    "color": "Grey",
    "doc_view": "List",
+   "label": "League",
+   "link_to": "League",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Tournament Team",
+   "link_to": "Tournament Team",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
    "label": "Players",
    "link_to": "Player",
    "stats_filter": "[]",
    "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Tournament",
+   "link_to": "Tournament",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Tournament Team Status",
+   "link_to": "tournament-team-status",
+   "type": "Page"
   }
  ],
  "title": "College League"

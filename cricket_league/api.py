@@ -114,3 +114,58 @@ def download_player_report(validity_date, college=None, player=None, eid_status=
 	frappe.response.filename = f"Player Report {validity_date}.xlsx"
 	frappe.response.filecontent = xlsx.getvalue()
 	frappe.response.type = "binary"
+
+
+@frappe.whitelist()
+def get_tournament_team_status(tournament, college=None):
+	if not tournament:
+		frappe.throw(_("Tournament is mandatory"))
+
+	filters = {"tournament": tournament}
+	if college:
+		filters["college"] = college
+
+	teams = frappe.get_list(
+		"Tournament Team",
+		filters=filters,
+		fields=["name", "college", "college_code"],
+		order_by="college asc",
+	)
+	if not teams:
+		return []
+
+	rows = frappe.get_list(
+		"Team Player",
+		parent_doctype="Tournament Team",
+		filters={"parent": ("in", [t.name for t in teams])},
+		fields=["parent", "player", "player_name", "jersey_number", "player_role"],
+		order_by="idx asc",
+	)
+	player_details = {
+		p.name: p
+		for p in frappe.get_list(
+			"Player",
+			filters={"name": ("in", list({r.player for r in rows}) or [""])},
+			fields=["name", "jersey_number", "eid_expiry_date"],
+		)
+	}
+
+	today = getdate()
+	players_by_team = {}
+	for r in rows:
+		player = player_details.get(r.player) or frappe._dict()
+		# Tournament jersey first, falling back to the Player master
+		r.jersey_number = r.jersey_number or player.jersey_number
+		r.eid_expiry_date = player.eid_expiry_date
+		if not r.eid_expiry_date:
+			r.eid_status = "Missing"
+		elif r.eid_expiry_date < today:
+			r.eid_status = "Expired"
+		else:
+			r.eid_status = "Valid"
+		players_by_team.setdefault(r.parent, []).append(r)
+
+	for t in teams:
+		t.players = players_by_team.get(t.name, [])
+
+	return teams
